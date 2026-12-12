@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="打开南京 3D 沙盘，把视角沿长江移动。南京长江大桥和五桥都要画桥面、桥墩和引桥，但如果把它们写进同一个越来越长的场景初始化函数，改动一座桥时就得先读懂另一座。">
+  <title>给南京加一座桥，代码应该写在哪？ · 吴宇航</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261212">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="../#top" aria-label="Yuhang Wu 主页"><img src="../assets/mark.svg" alt="" width="36" height="36">Yuhang Wu</a>
+      <nav aria-label="主导航">
+        <a href="../#systems">作品</a>
+        <a href="../#notes">笔记</a>
+        <a href="../#stack">技术栈</a>
+        <a href="../#contact">联系</a>
+      </nav>
+      <a class="github" href="https://github.com/yuhangwu97" target="_blank" rel="noreferrer" aria-label="GitHub 主页">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.53 7.53 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.54.74.54 1.5v2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="article">
+    <article>
+      <div class="eyebrow"><a href="../#notes">← 工程笔记</a> &nbsp;/&nbsp; Open Nanjing 3D</div>
+      <h1>给南京加一座桥，代码应该写在哪？</h1>
+<p>打开<a href="https://yuhangwu97.github.io/open-nanjing-3d/">南京 3D 沙盘</a>，把视角沿长江移动。南京长江大桥和五桥都要画桥面、桥墩和引桥，但如果把它们写进同一个越来越长的场景初始化函数，改动一座桥时就得先读懂另一座。</p>
+<p>在 <a href="https://github.com/yuhangwu97/open-nanjing-3d">Open Nanjing 3D</a> 里，可以沿着三个文件读懂一座桥如何进入沙盘。</p>
+<h2>先看地图里有什么</h2>
+<p><a href="https://github.com/yuhangwu97/open-nanjing-3d/blob/main/src/landmarks/index.js">地标注册表</a> 把长江大桥和五桥分别导入为 <code>bridge</code> 和 <code>fifthbridge</code>，再把它们放进同一个数组。这里能读到地标清单，桥墩尺寸和材料参数则留在各自的模块里。</p>
+<p>新增地标时，模块需要提供一个标识、一个名字和一个构建函数。下面是接口示意，省略了实际建模。</p>
+<pre><code class="language-js">export default {
+  id: 'example-bridge',
+  name: '示例桥',
+  build(scene, ctx) {
+    // 在这里创建桥体并加入场景
+  }
+}
+</code></pre>
+<h2>再看桥本身</h2>
+<p>打开<a href="https://github.com/yuhangwu97/open-nanjing-3d/blob/main/src/landmarks/bridge.js">长江大桥模块</a>，能看到一个很具体的分工。桥要用到引桥坡道，也要用到树木和栏杆。模块从<a href="https://github.com/yuhangwu97/open-nanjing-3d/blob/main/src/core/geo-builder.js">几何工具库</a> 引入这些构件，再决定它们在这座桥上的位置。</p>
+<p>试着做两个小改动，就容易理解这个边界了。</p>
+<ul>
+<li>想把某一段栏杆往江边挪半米，先看这座桥在哪里放置栏杆。</li>
+<li>想改变所有同款栏杆的立柱形状，去看共享构件，同时检查其他引用它的地标。</li>
+</ul>
+<p>最后回到沙盘，从远处检查桥和江岸的相对位置，再靠近看引桥与道路有没有断开。一座桥单独看比例正确，放回城市里才看得出它能不能接上路。</p>
+<p><a href="loop-checks.html">上一篇，AI 编程的停止条件</a> · <a href="../">返回主页</a></p>
+
+    </article>
+    <div class="colophon"><a href="https://github.com/yuhangwu97/yuhangwu97/blob/main/blog/nanjing-bridge.md">GitHub 原文 ↗</a><a href="#top">回到顶部 ↑</a></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="假设给编程助手一个任务，修复月底续费日期算错的问题。第一轮跑完测试，终端里有一条失败。第二轮命令成功退出了。你会接受这次修改吗？">
+  <title>AI 把测试改绿了，什么时候可以停？ · 吴宇航</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261212">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="../#top" aria-label="Yuhang Wu 主页"><img src="../assets/mark.svg" alt="" width="36" height="36">Yuhang Wu</a>
+      <nav aria-label="主导航">
+        <a href="../#systems">作品</a>
+        <a href="../#notes">笔记</a>
+        <a href="../#stack">技术栈</a>
+        <a href="../#contact">联系</a>
+      </nav>
+      <a class="github" href="https://github.com/yuhangwu97" target="_blank" rel="noreferrer" aria-label="GitHub 主页">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.53 7.53 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.54.74.54 1.5v2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="article">
+    <article>
+      <div class="eyebrow"><a href="../#notes">← 工程笔记</a> &nbsp;/&nbsp; LoopForge</div>
+      <h1>AI 把测试改绿了，什么时候可以停？</h1>
+<p>假设给编程助手一个任务，修复月底续费日期算错的问题。第一轮跑完测试，终端里有一条失败。第二轮命令成功退出了。你会接受这次修改吗？</p>
+<pre><code class="language-text">第 1 轮    41 passed, 1 failed
+第 2 轮    41 passed, 1 skipped
+第 3 轮    42 passed
+</code></pre>
+<p>这是一组模拟结果。如果唯一的判据是退出码，循环很可能在第二轮就停了。只要那条被跳过的测试恰好覆盖月底续费，原来的问题就还没得到验证。</p>
+<h2>把验收要求写进检查命令</h2>
+<p><a href="https://github.com/yuhangwu97/loopforge">LoopForge</a> 接受目标和检查命令，每轮修改后根据检查结果决定下一步。对于这个例子，可以先把业务规则写清楚，假设产品约定遇到下个月不存在的日期时，取该月最后一天。</p>
+<table>
+<thead>
+<tr>
+  <th>输入</th>
+  <th>预期续费日</th>
+  <th>检查目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2024-01-31</td>
+  <td>2024-02-29</td>
+  <td>闰年二月</td>
+</tr>
+<tr>
+  <td>2025-01-31</td>
+  <td>2025-02-28</td>
+  <td>平年二月</td>
+</tr>
+<tr>
+  <td>2025-12-15</td>
+  <td>2026-01-15</td>
+  <td>正常跨年</td>
+</tr>
+</tbody>
+</table>
+<p>接下来固定这组三个用例，给每个用例一个稳定的标识。让检查脚本读取测试报告，确认三个标识都出现了，且结果都是通过。缺失、跳过或失败时，脚本都应返回非零退出码，并指出具体是哪一项。</p>
+<p>这样做比比较通过总数更可靠。即使新增了一个无关测试，补齐了数字，漏掉的闰年用例依然会被发现。</p>
+<h2>什么时候交还给人？</h2>
+<p>如果需求只说“加一个月”，二月底续费后，三月应该回到 31 日，还是从 28 日继续算？多跑几轮测试也推不出产品约定。此时最有用的输出是列出两种结果，保留这个待确认的例子。</p>
+<p><a href="mail-search.html">上一篇，邮件混合查询</a> · <a href="nanjing-bridge.html">下一篇，给南京加一座桥 →</a></p>
+
+    </article>
+    <div class="colophon"><a href="https://github.com/yuhangwu97/yuhangwu97/blob/main/blog/loop-checks.md">GitHub 原文 ↗</a><a href="#top">回到顶部 ↑</a></div>
+  </main>
+</body>
+</html>

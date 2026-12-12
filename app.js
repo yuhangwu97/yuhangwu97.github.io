@@ -1,11 +1,11 @@
-import { initStationCover } from './station-cover.js?v=20260927-1'
+import { initStationCover } from './station-cover.js?v=20261212'
 
 const stage = document.querySelector('.hero-stage')
 const viewport = stage.querySelector('.scene-viewport')
 const canvas = document.querySelector('#twin-canvas')
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const modes = {
-  network: ['连接，让信息产生意义。', '从输入、表征到推理与输出，沿信号流探索神经网络的空间结构。', '探索 AI 项目', '#systems', 'NEURAL NETWORK'],
+  network: ['信号如何在网络中传递？', '沿着亮点，从输入层追踪信号经过不同节点到达输出层的过程。', '探索 AI 项目', '#systems', 'NEURAL NETWORK'],
   brain: ['智能的轮廓。', '双半球、皮层褶皱与局部连接，以数字雕塑呈现智能的联想与协同。', '探索知识与关联 ↗', 'https://github.com/yuhangwu97/MailGraphAgent', 'DIGITAL BRAIN'],
   agents: ['一个任务，多种能力。', '规划、检索、知识、执行与评估围绕共享任务协作，形成可追踪的反馈回路。', '探索 LoopForge ↗', 'https://github.com/yuhangwu97/loopforge', 'AGENT COLLECTIVE'],
 }
@@ -50,9 +50,26 @@ async function boot() {
   } finally { booting = false }
 }
 window.addEventListener('pagehide', event => { if (!event.persisted) atlas?.dispose() })
+let requested = false
 const cover = initStationCover({ onChange(open) {
   covered = open
   atlas?.setPaused(open)
-  if (!open) boot()
+  if (!open && requested) boot()
 } })
-if (!cover.isOpen()) boot()
+const loadAtlas = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return
+  requested = true
+  loadAtlas.disconnect()
+  if (!cover.isOpen()) boot()
+}, { rootMargin: '280px' })
+loadAtlas.observe(stage)
+
+const clock = document.querySelector('#clock')
+const formatter = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+})
+function showTime() {
+  clock.textContent = formatter.format(new Date())
+}
+showTime()
+setInterval(showTime, 10000)

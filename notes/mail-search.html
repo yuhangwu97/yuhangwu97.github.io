@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="最近七天，哪些合同邮件带了附件？">
+  <title>查合同邮件时，哪些条件该交给模型？ · 吴宇航</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261212">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="../#top" aria-label="Yuhang Wu 主页"><img src="../assets/mark.svg" alt="" width="36" height="36">Yuhang Wu</a>
+      <nav aria-label="主导航">
+        <a href="../#systems">作品</a>
+        <a href="../#notes">笔记</a>
+        <a href="../#stack">技术栈</a>
+        <a href="../#contact">联系</a>
+      </nav>
+      <a class="github" href="https://github.com/yuhangwu97" target="_blank" rel="noreferrer" aria-label="GitHub 主页">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.53 7.53 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.54.74.54 1.5v2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="article">
+    <article>
+      <div class="eyebrow"><a href="../#notes">← 工程笔记</a> &nbsp;/&nbsp; MailGraphAgent</div>
+      <h1>查合同邮件时，哪些条件该交给模型？</h1>
+<blockquote>
+<p>最近七天，哪些合同邮件带了附件？</p>
+</blockquote>
+<p>先给搜索框放四封虚构邮件。假设“最近七天”按查询时刻往前推 168 小时，表里的时间都是收件时间。</p>
+<table>
+<thead>
+<tr>
+  <th>邮件</th>
+  <th>主题</th>
+  <th>收到时间</th>
+  <th>附件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>合同终稿</td>
+  <td>9 天前</td>
+  <td>有</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>采购协议盖章版</td>
+  <td>2 天前</td>
+  <td>有</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>合同已收到</td>
+  <td>1 天前</td>
+  <td>无</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>团建照片</td>
+  <td>3 天前</td>
+  <td>有</td>
+</tr>
+</tbody>
+</table>
+<p>只搜标题里的“合同”，最想找的 B 反而会漏掉。换成语义检索，A 和 C 又很可能排在前面。它们和合同确实相关，只是都不符合这次查询的要求。</p>
+<h2>把问题拆成两份名单</h2>
+<p>在 <a href="https://github.com/yuhangwu97/MailGraphAgent">MailGraphAgent</a> 里，LightRAG 负责沿着正文、附件和实体关系找主题。Redis 保存时间、附件等能直接判断的字段。两边用同一封邮件的 <code>message_id</code> 对齐。</p>
+<p>假设检索找齐了相关邮件，这个例子就可以写成三行。</p>
+<pre><code class="language-text">合同相关          A  B  C
+七天内且带附件       B     D
+两边都有             B
+</code></pre>
+<p>为什么要先把证据归到邮件？一份协议可能拆成十个文本片段，正文又提到了三次合同。用户点开结果时，应该看到一封邮件和命中的片段。直接数片段会把一封邮件统计成好多封。</p>
+<h2>还有一个容易漏掉的边界</h2>
+<p>假如语义检索只返回两条，恰好是 A 和 C，取交集就会得到空集。这时回答“没有符合条件的邮件”会让用户误以为系统查遍了邮箱。</p>
+<p>一个实用的回归用例是把 B 埋在大量旧合同后面，再逐步缩小召回数量。观察 B 从哪一步消失，才能判断该扩大候选集、提前过滤，还是明确提示“在当前检索结果中未找到”。</p>
+<p><a href="https://github.com/yuhangwu97/MailGraphAgent/blob/main/docs/query-flow.svg">查看项目的查询流程图</a> · <a href="loop-checks.html">下一篇，AI 编程的停止条件 →</a></p>
+
+    </article>
+    <div class="colophon"><a href="https://github.com/yuhangwu97/yuhangwu97/blob/main/blog/mail-search.md">GitHub 原文 ↗</a><a href="#top">回到顶部 ↑</a></div>
+  </main>
+</body>
+</html>

@@ -1,22 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f3f2ed">
-    <meta name="description" content="Wu Yuhang 的个人数字孪生工作台：AI 系统、全栈工程与可持续的产品构建。">
-    <title>Wu Yuhang | Digital Twin Workbench</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=20260927-1">
-    <script type="module" src="app.js?v=20260927-1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="吴宇航，南京的全栈工程师。逛一逛用 Three.js 搭建的南京，读读关于 AI 检索、编程助手和三维地图的工程笔记。">
+  <title>吴宇航 · Yuhang Wu | 作品与工程笔记</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261212">
+  <link rel="stylesheet" href="station.css?v=20261212">
+  <script type="module" src="app.js?v=20261212"></script>
 </head>
-
-<body>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
     <dialog id="station-cover" class="station-cover" aria-labelledby="station-title" aria-describedby="station-subtitle">
         <div class="station-scene" aria-busy="true"></div>
         <div class="station-shade" aria-hidden="true"></div>
@@ -25,55 +21,130 @@
             <p class="station-kicker">SOMEWHERE BETWEEN CODE & LIFE</p>
             <h2 id="station-title">欢迎来到<br><em>yuhang 驿站。</em></h2>
             <p id="station-subtitle">南京五桥的清晨，<br>在代码之外，留一处可以停留的小世界。</p>
-            <button type="button" class="station-enter" data-close-station>进入我的主页 <span aria-hidden="true">↗</span></button>
+            <button type="button" class="station-enter" data-close-station>回到主页 <span aria-hidden="true">↗</span></button>
         </div>
         <div class="station-bottomline"><span>南京 · 清晨</span><span class="station-status" role="status">正在走进驿站…</span><span class="station-escape">ESC 返回主页</span></div>
     </dialog>
-    <div class="page-shell">
-        <header class="topbar" id="top">
-            <a class="brand" href="#top" aria-label="回到首页">
-                <span class="brand-mark">WY</span>
-                <span class="brand-copy">
-                    <strong>WU YUHANG</strong>
-                    <small>AI SYSTEMS / FULL STACK</small>
-                </span>
-            </a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Yuhang Wu 主页"><img src="assets/mark.svg" alt="" width="36" height="36">Yuhang Wu</a>
+      <nav aria-label="主导航">
+        <a href="#systems">作品</a>
+        <a href="#notes">笔记</a>
+        <a href="#stack">技术栈</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <a class="github" href="https://github.com/yuhangwu97" target="_blank" rel="noreferrer" aria-label="GitHub 主页">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.53 7.53 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.54.74.54 1.5v2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span>GitHub ↗</span>
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="skyline" src="assets/jinling.svg" alt="" width="1440" height="570" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow"><span class="signal"></span> NANJING, CN <time id="clock" aria-label="南京时间">UTC+8</time></div>
+          <h1 id="hero-title">你好，我是吴宇航<span>。</span></h1>
+          <p>我在南京做全栈开发，写 AI 检索和编程工具。<br>工作之余，用 Three.js 搭了一座可以逛的南京。</p>
+          <div class="hero-actions">
+            <a class="primary" href="https://yuhangwu97.github.io/open-nanjing-3d/">进入金陵漫游 <span aria-hidden="true">↗</span></a>
+            <a class="more" href="#systems">看看作品 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="city" aria-label="南京三维场景">
+      <div class="wrap">
+        <a class="city-legend" href="https://github.com/yuhangwu97/open-nanjing-3d" title="查看金陵漫游源码">
+          <strong>金陵漫游</strong><small>OPEN NANJING 3D ↗</small>
+        </a>
+        <a href="https://yuhangwu97.github.io/open-nanjing-3d/?mode=cruise">
+          <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 22h34l-6 5H9zM11 21V13h18v8M17 14v7m6-7v7M7 12c6 0 10-2 13-6 3 4 7 6 13 6ZM1 30h13m4 0h7m4 0h9M36 2c0 4-2 6-6 6a5 5 0 1 0 6-6Z"/></svg>秦淮夜游
+        </a>
+        <a href="https://yuhangwu97.github.io/open-nanjing-3d/?mode=avenue">
+          <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M10 28V13m0 7-4-4m4 1 4-5M10 6C3 4 3 11 4 11c-6 5 0 11 6 9 5 2 11-5 6-9 2-6-4-9-6-5ZM30 28V13m0 7 4-4m-4 1-4-5M30 6c7-2 7 5 6 5 6 5 0 11-6 9-5 2-11-5-6-9-2-6 4-9 6-5ZM14 30l5-13m7 13-5-13M2 28h10m16 0h10"/></svg>梧桐大道
+        </a>
+        <a href="https://yuhangwu97.github.io/open-nanjing-3d/?mode=metro">
+          <svg viewBox="0 0 40 32" aria-hidden="true"><rect x="9" y="3" width="22" height="22" rx="5"/><path d="M9 8h22M9 16h22M20 8v8m-5 9-5 5m15-5 5 5m-17-2h14"/><circle cx="14" cy="20" r="1.2"/><circle cx="26" cy="20" r="1.2"/></svg>南京地铁
+        </a>
+        <a href="scenes/yuhang-station.html" data-open-station aria-haspopup="dialog" aria-controls="station-cover" aria-expanded="false">
+          <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 22h36M12 27V4m16 23V4M2 22l10-14 8 14 8-14 10 14M12 13l-6 9m6-9 5 9m11-9-5 9m5-9 6 9M2 29q5-2 9 0t9 0 9 0 9 0"/></svg>五桥驿站
+        </a>
+      </div>
+    </nav>
 
-            <nav class="topnav" aria-label="主导航">
-                <button type="button" class="station-launch" data-open-station aria-haspopup="dialog" aria-controls="station-cover" aria-expanded="false"><span aria-hidden="true">◈</span> 驿站漫游</button>
-                <a href="#systems">Systems</a>
-                <a href="#stack">Stack</a>
-                <a href="#contact">Contact</a>
-            </nav>
+    <section class="wrap index" id="systems" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div class="eyebrow">01 &nbsp;/&nbsp; PROJECTS</div>
+        <h2 id="projects-title">项目作品</h2>
+        <a class="more" href="https://github.com/yuhangwu97?tab=repositories">全部仓库 ↗</a>
+      </div>
+      <div class="entries">
+        <a class="entry" href="https://github.com/yuhangwu97/open-nanjing-3d">
+          <div><h3>Open Nanjing 3D</h3><p>沿长江看桥，在秦淮河上夜游，或走上街头看看南京的地标。</p></div>
+          <small>Three.js · WebGL</small><span aria-hidden="true">↗</span>
+        </a>
+        <details class="private-project">
+          <summary class="entry">
+            <span><strong>RemoteHelpDesk</strong><span class="summary-text">设备售后平台，在工单里查故障记录、找维修资料、发起视频协作。</span></span>
+            <small>Go · Next.js · Jitsi</small><span aria-hidden="true">＋</span>
+          </summary>
+          <p>这是一个私有项目。<a href="mailto:1587237547@qq.com?subject=RemoteHelpDesk">邮件交流 ↗</a>　<a href="https://github.com/yuhangwu97/RemoteHelpDesk">项目仓库（需权限）↗</a></p>
+        </details>
+        <a class="entry" href="https://github.com/yuhangwu97/MailGraphAgent">
+          <div><h3>MailGraphAgent</h3><p>从邮件和附件里找出项目进展，顺着回答回到原始邮件。</p></div>
+          <small>Python · GraphRAG · IMAP</small><span aria-hidden="true">↗</span>
+        </a>
+        <a class="entry" href="https://github.com/yuhangwu97/loopforge">
+          <div><h3>LoopForge</h3><p>让编程助手根据测试结果决定下一步该继续修改、回滚还是停下。</p></div>
+          <small>Python · Agents</small><span aria-hidden="true">↗</span>
+        </a>
+        <a class="entry" href="https://github.com/yuhangwu97/Golang-HR">
+          <div><h3>Golang-HR</h3><p>用 Go 和 Vue 搭建的人力资源系统，处理企业日常人事事务。</p></div>
+          <small>Go · Vue 3 · MySQL</small><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
 
-            <div class="topbar-meta">
-                <span class="live-indicator"><i></i> AVAILABLE FOR WORK</span>
-                <span class="location">NANJING / UTC+08</span>
-            </div>
-        </header>
+    <section class="wrap index" id="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <div class="eyebrow">02 &nbsp;/&nbsp; NOTES</div>
+        <h2 id="notes-title">工程笔记</h2>
+        <a class="more" href="https://github.com/yuhangwu97/yuhangwu97/tree/main/blog">GitHub 原文 ↗</a>
+      </div>
+      <div class="entries articles">
+        <a class="entry" href="notes/nanjing-bridge.html">
+          <div><h3>给南京加一座桥，代码应该写在哪？</h3><p>从长江大桥看地标、共享构件和沙盘的分工。</p></div>
+          <small>Three.js</small><span aria-hidden="true">→</span>
+        </a>
+        <a class="entry" href="notes/mail-search.html">
+          <div><h3>查合同邮件时，哪些条件该交给模型？</h3><p>用四封邮件拆开一次混合查询，看看附件和日期为什么要单独过滤。</p></div>
+          <small>AI 检索</small><span aria-hidden="true">→</span>
+        </a>
+        <a class="entry" href="notes/loop-checks.html">
+          <div><h3>AI 把测试改绿了，什么时候可以停？</h3><p>一个被跳过的测试，如何让自动修复提前宣布成功。</p></div>
+          <small>编程助手</small><span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
 
-        <main>
-            <section class="hero" aria-labelledby="hero-title">
-                <div class="hero-copy">
-                    <div class="eyebrow"><span>01</span> INDEPENDENT ENGINEER / BUILDER</div>
-                    <h1 id="hero-title">让复杂系统<br><em>变得可理解。</em></h1>
-                    <p class="hero-summary">我是吴宇航，专注 AI 工程、后端系统与产品体验。把模型、数据和基础设施连接起来，交付真正能在现场持续运行的产品。</p>
-
-                    <div class="hero-actions">
-                        <a class="button button-primary" href="#systems">查看系统 <i class="fa-solid fa-arrow-down"></i></a>
-                        <a class="button button-ghost" href="https://github.com/yuhangwu97" target="_blank" rel="noreferrer">GitHub <i class="fa-brands fa-github"></i></a>
-                    </div>
-
-                    <div class="hero-facts" aria-label="个人概览">
-                        <div><strong>10+</strong><span>YEARS IN CODE</span></div>
-                        <div><strong>39</strong><span>PUBLIC REPOS</span></div>
-                        <div><strong>∞</strong><span>ITERATIONS</span></div>
-                    </div>
-                </div>
-
-                <div class="hero-stage" data-mode="network" aria-label="AI 三维交互图谱">
-                    <div class="scene-heading"><span>AN ATLAS OF INTELLIGENCE</span><span id="scene-view-name">NEURAL NETWORK</span></div>
-                    <div class="scene-viewport" role="group" tabindex="-1" aria-label="AI 三维场景，可拖动或用方向键旋转，Home 键复位">
+    <section class="lab" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">03 &nbsp;/&nbsp; STACK</div>
+          <h2 id="stack-title">我的技术栈</h2>
+          <p>写了十多年代码，最近在做设备售后平台，把知识检索和视频协作放进同一张工单里。</p>
+          <dl>
+            <dt>AI 工程</dt><dd>Agent 编排、RAG、知识图谱、多模态与评估</dd>
+            <dt>后端系统</dt><dd>Go、Rust、Kubernetes、事件驱动与可观测性</dd>
+            <dt>产品体验</dt><dd>Next.js、Vue、Three.js、交互设计</dd>
+          </dl>
+        </div>
+        <div class="hero-stage" data-mode="network" role="group" aria-label="AI 三维交互图谱">
+          <div class="scene-heading"><span>AI 交互图谱</span><span id="scene-view-name">NEURAL NETWORK</span></div>
+          <div class="scene-viewport" role="group" tabindex="-1" aria-label="AI 三维场景，可拖动或用方向键旋转，Home 键复位">
                         <canvas id="twin-canvas" aria-hidden="true"></canvas>
                         <div class="system-fallback" aria-hidden="true">
                             <svg class="atlas-static" viewBox="0 0 500 340" fill="none">
@@ -83,78 +154,34 @@
                         </div>
                         <div class="atlas-labels" aria-hidden="true"></div>
                     </div>
-                    <p class="scene-interaction-hint">正在载入 AI 场景</p>
-                    <div class="scene-controls" role="group" aria-label="切换 AI 视图">
-                        <button type="button" data-view="network" aria-pressed="true"><span>01</span> 神经网络</button>
-                        <button type="button" data-view="brain" aria-pressed="false"><span>02</span> 数字大脑</button>
-                        <button type="button" data-view="agents" aria-pressed="false"><span>03</span> Agent 协作</button>
-                    </div>
-                    <div class="scene-caption" aria-live="polite" aria-atomic="true">
-                        <h2 id="scene-title">连接，让信息产生意义。</h2>
-                        <p id="scene-description">从输入、表征到推理与输出，沿信号流探索神经网络的空间结构。</p>
-                        <a id="scene-link" href="#systems">探索 AI 项目</a>
-                    </div>
-                    <p class="scene-disclaimer">AI 概念可视化 · 非实时模型运行数据</p>
-                </div>
-            </section>
+          <p class="scene-interaction-hint">正在载入 AI 场景</p>
+          <div class="scene-controls" role="group" aria-label="切换 AI 视图">
+            <button type="button" data-view="network" aria-pressed="true">神经网络</button>
+            <button type="button" data-view="brain" aria-pressed="false">数字大脑</button>
+            <button type="button" data-view="agents" aria-pressed="false">Agent 协作</button>
+          </div>
+          <div class="scene-caption" aria-live="polite" aria-atomic="true">
+            <h3 id="scene-title">信号如何在网络中传递？</h3>
+            <p id="scene-description">沿着亮点，从输入层追踪信号经过不同节点到达输出层的过程。</p>
+            <a id="scene-link" href="#systems">探索 AI 项目</a>
+          </div>
+          <p class="scene-disclaimer">概念演示，数据为模拟生成。</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            <section class="signal-strip" aria-label="系统摘要">
-                <div class="signal-cell"><span class="signal-label">CURRENT FOCUS</span><strong>AI-native after-sales</strong><span class="signal-value">agent orchestration / video collaboration</span></div>
-                <div class="signal-cell"><span class="signal-label">PRIMARY MODE</span><strong>Build / Measure / Refine</strong><span class="signal-value">产品、工程、运营保持同一条链路</span></div>
-                <div class="signal-cell"><span class="signal-label">OPEN CHANNEL</span><strong>合作与技术交流</strong><span class="signal-value">1587237547@qq.com</span></div>
-            </section>
-
-            <section class="section-block" id="systems" aria-labelledby="systems-title">
-                <div class="section-heading">
-                    <div class="eyebrow"><span>02</span> SELECTED SYSTEMS</div>
-                    <h2 id="systems-title">正在运行的系统</h2>
-                    <p>每个项目都是一个可观察、可迭代的真实系统，而不只是一个展示页。</p>
-                </div>
-
-                <div class="project-list">
-                    <a class="project-row project-primary" href="https://github.com/yuhangwu97/RemoteHelpDesk" target="_blank" rel="noreferrer">
-                        <span class="project-index">01</span>
-                        <div class="project-main"><div class="project-title-line"><h3>RemoteHelpDesk</h3><span class="project-state state-live"><i></i> BUILDING</span></div><p>设备售后智能协作平台，把工单、诊断、知识与实时视频协作纳入一条闭环。</p><div class="project-stack"><span>Go</span><span>Next.js</span><span>Jitsi</span><span>AI Workflow</span></div></div>
-                        <span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                    </a>
-                    <a class="project-row" href="https://github.com/yuhangwu97/MailGraphAgent" target="_blank" rel="noreferrer">
-                        <span class="project-index">02</span>
-                        <div class="project-main"><div class="project-title-line"><h3>MailGraphAgent</h3><span class="project-state"><i></i> RESEARCH</span></div><p>把邮件、知识图谱和 Agent 推理连成可追踪的工作流，探索企业信息的下一种组织方式。</p><div class="project-stack"><span>Python</span><span>GraphRAG</span><span>IMAP</span><span>LLM</span></div></div>
-                        <span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                    </a>
-                    <a class="project-row" href="https://github.com/yuhangwu97/loopforge" target="_blank" rel="noreferrer">
-                        <span class="project-index">03</span>
-                        <div class="project-main"><div class="project-title-line"><h3>LoopForge</h3><span class="project-state"><i></i> EXPLORING</span></div><p>以 Plan → Act → Evaluate → Decide 为骨架，让 AI 编程从一次性生成走向持续反馈。</p><div class="project-stack"><span>Python</span><span>Agents</span><span>Evaluation</span></div></div>
-                        <span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                    </a>
-                    <a class="project-row" href="https://github.com/yuhangwu97/Golang-HR" target="_blank" rel="noreferrer">
-                        <span class="project-index">04</span>
-                        <div class="project-main"><div class="project-title-line"><h3>Golang-HR</h3><span class="project-state"><i></i> SHIPPED</span></div><p>面向企业场景的现代化人力资源系统，关注稳定的后台能力和清晰的业务边界。</p><div class="project-stack"><span>Go</span><span>Vue 3</span><span>MySQL</span></div></div>
-                        <span class="project-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                    </a>
-                </div>
-            </section>
-
-            <section class="section-block stack-section" id="stack" aria-labelledby="stack-title">
-                <div class="section-heading">
-                    <div class="eyebrow"><span>03</span> CAPABILITY MAP</div>
-                    <h2 id="stack-title">能力不是标签，是连接方式</h2>
-                    <p>从模型到运行时，从数据到体验，我更关心系统之间如何互相成就。</p>
-                </div>
-                <div class="capability-grid">
-                    <article class="capability capability-ai"><span class="capability-number">A / 01</span><i class="fa-solid fa-brain"></i><h3>AI ENGINEERING</h3><p>Agent、RAG、知识图谱、多模态与评估闭环。</p><div class="capability-tags"><span>GraphRAG</span><span>Vector DB</span><span>LLM</span></div></article>
-                    <article class="capability capability-runtime"><span class="capability-number">B / 02</span><i class="fa-solid fa-cubes-stacked"></i><h3>RUNTIME SYSTEMS</h3><p>高并发服务、事件驱动、可观测基础设施。</p><div class="capability-tags"><span>Go</span><span>Rust</span><span>K8s</span></div></article>
-                    <article class="capability capability-product"><span class="capability-number">C / 03</span><i class="fa-solid fa-compass-drafting"></i><h3>PRODUCT CRAFT</h3><p>把复杂能力变成清楚、稳定、愿意被使用的界面。</p><div class="capability-tags"><span>Next.js</span><span>UX</span><span>Systems</span></div></article>
-                </div>
-            </section>
-        </main>
-
-        <footer class="footer" id="contact">
-            <div><span class="footer-kicker">04 / CONTACT</span><h2>一起构建下一套系统。</h2></div>
-            <div class="footer-links"><a href="mailto:1587237547@qq.com">1587237547@qq.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/yuhangwu97" target="_blank" rel="noreferrer">github.com/yuhangwu97 <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-            <div class="footer-bottom"><span>© 2026 WU YUHANG</span><span>DIGITAL TWIN WORKBENCH / V1.0</span></div>
-        </footer>
+  <footer class="wrap" id="contact">
+    <div>
+      <div class="eyebrow">04 &nbsp;/&nbsp; CONTACT</div>
+      <h2>联系我</h2>
+      <p>欢迎聊聊项目合作和技术问题。</p>
     </div>
+    <div class="contacts">
+      <a href="mailto:1587237547@qq.com">1587237547@qq.com ↗</a>
+      <a href="https://github.com/yuhangwu97">github.com/yuhangwu97 ↗</a>
+    </div>
+    <div class="colophon"><span>© 2026 Yuhang Wu · 南京</span><a href="#top">回到顶部 ↑</a></div>
+  </footer>
 </body>
-
 </html>

@@ -1,5 +1,3 @@
-const SESSION_KEY = 'yuhang-station-intro-seen'
-
 export function initStationCover({ onChange }) {
   const dialog = document.querySelector('#station-cover')
   const mount = dialog.querySelector('.station-scene')
@@ -74,17 +72,18 @@ export function initStationCover({ onChange }) {
     if (!dialog.open || closing) return
     closing = true
     clearTimeout(slowTimer)
-    try { sessionStorage.setItem(SESSION_KEY, '1') } catch { /* Session storage is optional. */ }
     dialog.classList.add('station-leaving')
     closeTimer = setTimeout(() => dialog.close(), motion.matches ? 0 : 280)
   }
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss() })
   dialog.addEventListener('close', cleanup)
   dialog.querySelectorAll('[data-close-station]').forEach(button => button.addEventListener('click', dismiss))
-  launchers.forEach(button => button.addEventListener('click', event => { show(event); button.setAttribute('aria-expanded', String(dialog.open)) }))
-  let seen = false
-  try { seen = sessionStorage.getItem(SESSION_KEY) === '1' } catch { /* Keep the cover usable in private modes. */ }
+  launchers.forEach(button => button.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !dialog.showModal) return
+    event.preventDefault()
+    show(event)
+  }))
   const explicit = new URLSearchParams(location.search).get('station') === '1'
-  if (explicit || (!seen && !location.hash)) show()
+  if (explicit) show()
   return { isOpen: () => dialog.open }
 }
